@@ -5,8 +5,7 @@ import {
   Plus, 
   Minus, 
   Maximize2, 
-  Layers,
-  Sparkles
+  Filter
 } from 'lucide-react';
 
 export default function LeftToolbar() {
@@ -14,7 +13,6 @@ export default function LeftToolbar() {
     setTransform, 
     focusMemberId, 
     selectMember, 
-    setActiveModal,
     activeBranchFilter,
     setActiveBranchFilter
   } = useFamily();
@@ -82,22 +80,12 @@ export default function LeftToolbar() {
       <button 
         className={`toolbar-btn ${activeBranchFilter !== 'all' ? 'active-filter' : ''}`}
         onClick={cycleBranchFilter}
-        title={`Cycle Lineage Branch (${activeBranchFilter.toUpperCase()})`}
-        aria-label="Branch Layers"
+        title={`Filter Lineage Branches (Current: ${activeBranchFilter.toUpperCase()})`}
+        aria-label="Filter Branches"
       >
-        <Layers size={18} />
-      </button>
-
-      <div className="toolbar-divider" />
-
-      <button 
-        className="toolbar-btn highlight"
-        onClick={() => setActiveModal('ai')}
-        title="Dynasty AI Assistant"
-        aria-label="AI Assistant"
-      >
-        <Sparkles size={18} />
+        <Filter size={18} />
       </button>
     </aside>
   );
 }
+

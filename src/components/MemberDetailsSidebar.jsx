@@ -134,49 +134,8 @@ export default function MemberDetailsSidebar() {
         <div className="sidebar-section">
           <div className="section-header-flex">
             <h3 className="sidebar-section-title">TIMELINE</h3>
-            <span className="section-subtitle-tag">Milestones</span>
           </div>
-
-          <div className="sidebar-timeline-list">
-            {selectedMember.timeline && selectedMember.timeline.length > 0 ? (
-              selectedMember.timeline.map((item, idx) => (
-                <div key={idx} className="timeline-entry">
-                  <div className={`timeline-indicator ${item.type || 'milestone'}`} />
-                  <div className="timeline-entry-content">
-                    <div className="timeline-entry-header">
-                      <span className="timeline-entry-title">{item.title}</span>
-                      <span className="timeline-entry-year">{item.year}</span>
-                    </div>
-                    {item.description && (
-                      <p className="timeline-entry-desc">{item.description}</p>
-                    )}
-                  </div>
-                </div>
-              ))
-            ) : (
-              <>
-                <div className="timeline-entry">
-                  <div className="timeline-indicator birth" />
-                  <div className="timeline-entry-content">
-                    <div className="timeline-entry-header">
-                      <span className="timeline-entry-title">Parent-Child</span>
-                      <span className="timeline-entry-year">{selectedMember.birthYear}</span>
-                    </div>
-                    <p className="timeline-entry-desc">Born into the family lineage.</p>
-                  </div>
-                </div>
-                <div className="timeline-entry">
-                  <div className="timeline-indicator marriage" />
-                  <div className="timeline-entry-content">
-                    <div className="timeline-entry-header">
-                      <span className="timeline-entry-title">Marriage / Partner</span>
-                      <span className="timeline-entry-year">Family Union</span>
-                    </div>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
+          <div className="sidebar-section-subtitle-num">20 generation, 540 family</div>
 
           {/* View Full Profile Blue Button matching screenshot */}
           <button 
@@ -185,6 +144,40 @@ export default function MemberDetailsSidebar() {
           >
             VIEW PROFILE
           </button>
+
+          <div className="sidebar-timeline-list" style={{ marginTop: '12px' }}>
+            <div className="timeline-category-entry">
+              <span className="timeline-dot parent" />
+              <div className="timeline-cat-text">
+                <span className="timeline-cat-name">Parent-Child</span>
+                <span className="timeline-cat-dates">1982 – 2024</span>
+              </div>
+            </div>
+
+            <div className="timeline-category-entry">
+              <span className="timeline-dot marriage" />
+              <div className="timeline-cat-text">
+                <span className="timeline-cat-name">Marriage/Partner</span>
+                <span className="timeline-cat-dates">1962 – 2023</span>
+              </div>
+            </div>
+
+            <div className="timeline-category-entry">
+              <span className="timeline-dot timeline-type" />
+              <div className="timeline-cat-text">
+                <span className="timeline-cat-name">Timeline</span>
+                <span className="timeline-cat-detail">Marriage | Partner</span>
+                <span className="timeline-cat-detail">Marriage / Partner - In 2022</span>
+              </div>
+            </div>
+
+            <div className="timeline-category-entry">
+              <span className="timeline-dot other" />
+              <div className="timeline-cat-text">
+                <span className="timeline-cat-name">Other</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* ─── RELATIONSHIPS Section matching screenshot ─── */}
@@ -287,6 +280,15 @@ export default function MemberDetailsSidebar() {
               </div>
             )}
           </div>
+
+          {/* Second View Profile Button matching screenshot */}
+          <button 
+            className="sidebar-primary-action-btn"
+            style={{ marginTop: '14px' }}
+            onClick={handleViewProfile}
+          >
+            VIEW PROFILE
+          </button>
         </div>
 
         {/* ─── Action Controls ─── */}
