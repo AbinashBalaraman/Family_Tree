@@ -19,6 +19,9 @@ import {
 export default function TopNavbar() {
   const { 
     members,
+    selectedMemberId,
+    focusMemberId,
+    setModalTargetMemberId,
     searchQuery, 
     setSearchQuery, 
     selectMember, 
@@ -72,13 +75,15 @@ export default function TopNavbar() {
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // Allow retrying the same file after a rejected or cancelled import.
     if (file) {
       const reader = new FileReader();
       reader.onload = (event) => {
-        if (event.target?.result) {
+        if (typeof event.target?.result === 'string') {
           importDataJSON(event.target.result);
         }
       };
+      reader.onerror = () => alert('Import not applied. This file could not be read.');
       reader.readAsText(file);
     }
   };
@@ -202,7 +207,7 @@ export default function TopNavbar() {
                     {member.firstName} {member.lastName}
                   </div>
                   <div className="search-row-meta">
-                    {member.birthYear}{member.deathYear ? ` – ${member.deathYear}` : ' – Present'} • Gen {member.generation || 'IV'}
+                    {member.birthYear}{member.deathYear ? ` – ${member.deathYear}` : ''} • Gen {member.generation ?? 'not recorded'}
                   </div>
                 </div>
               </div>
@@ -216,7 +221,7 @@ export default function TopNavbar() {
         {/* Add Relative */}
         <button 
           className="nav-action-btn primary"
-          onClick={() => setActiveModal('add')}
+          onClick={() => { setModalTargetMemberId(selectedMemberId || focusMemberId); setActiveModal('add'); }}
           title="Add New Family Member"
         >
           <UserPlus size={15} />
@@ -227,7 +232,7 @@ export default function TopNavbar() {
         <button 
           className="nav-icon-btn glow-effect"
           onClick={() => setActiveModal('ai')}
-          title="AI Dynasty Insights & Biographer"
+          title="Local record biographer"
         >
           <Sparkles size={18} />
         </button>

@@ -12,12 +12,13 @@ import LegendPanel from './components/LegendPanel';
 import './App.css';
 
 function MainAtlasLayout() {
-  const { selectedMemberId } = useFamily();
+  const { selectedMemberId, storageMessage, activeModal } = useFamily();
 
   return (
     <div className="atlas-app-container">
       {/* Top Header Navbar */}
       <TopNavbar />
+      {storageMessage && <p role="alert" className="storage-warning">{storageMessage}</p>}
 
       {/* Main Interactive Stage */}
       <div className="atlas-main-stage">
@@ -36,7 +37,7 @@ function MainAtlasLayout() {
 
       {/* Modals & Dialogs */}
       <MemberModal />
-      <AddMemberModal />
+      {activeModal === 'add' && <AddMemberModal />}
       <ChroniclesModal />
       <AIStorytellerModal />
     </div>

@@ -57,17 +57,18 @@ export function calculateRadialLayout(members, relationships, focusMemberId) {
   members.forEach(m => {
     if (m.id === rootMember.id) return;
 
-    if (m.generation <= 4 && m.branch !== 'spouse' && m.branch !== 'descendant') {
+    if (m.branch === 'spouse') {
+      byGenAndBranch.spouses.push(m);
+    } else if (m.generation != null && m.generation <= 4 && m.branch !== 'descendant') {
       const gen = m.generation || 3;
       if (!byGenAndBranch.ancestors[gen]) byGenAndBranch.ancestors[gen] = [];
       byGenAndBranch.ancestors[gen].push(m);
     } else if (m.generation >= 5 || m.branch === 'descendant') {
-      const gen = m.generation || 5;
+      const gen = m.generation >= 5 ? m.generation : 5;
       if (!byGenAndBranch.descendants[gen]) byGenAndBranch.descendants[gen] = [];
       byGenAndBranch.descendants[gen].push(m);
-    } else {
-      byGenAndBranch.spouses.push(m);
     }
+    // Unknown-generation records without a branch use the neutral fallback below.
   });
 
   // 1. Position Ancestors in Upper Hemisphere (Angle range: -165deg to -15deg)
@@ -82,7 +83,7 @@ export function calculateRadialLayout(members, relationships, focusMemberId) {
     const sorted = [...genMembers].sort((a, b) => {
       if (a.branch === 'paternal' && b.branch !== 'paternal') return -1;
       if (a.branch !== 'paternal' && b.branch === 'paternal') return 1;
-      return a.firstName.localeCompare(b.firstName);
+      return (a.firstName || a.lastName || '').localeCompare(b.firstName || b.lastName || '');
     });
 
     const startAngle = -160 * (Math.PI / 180);
