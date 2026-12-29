@@ -78,7 +78,7 @@ export default function MemberModal() {
         <div className="modal-header">
           <div className="modal-title-wrapper">
             <h2>{isEditMode ? 'Edit Member Profile' : `${member.firstName} ${member.lastName}`}</h2>
-            <span className="modal-subtitle">Gen {member.generation || 'IV'} Atlas Record</span>
+            <span className="modal-subtitle">Gen {member.generation ?? 'not recorded'} Atlas Record</span>
           </div>
           <button className="modal-close-btn" onClick={() => setActiveModal(null)}>
             <X size={20} />
@@ -93,7 +93,7 @@ export default function MemberModal() {
               <div className="profile-hero-info">
                 <h3>{member.firstName} {member.lastName}</h3>
                 <div className="profile-meta-tag">
-                  {member.birthYear} – {member.deathYear || 'Present'} • {member.occupation || 'Family Member'}
+                  {member.birthYear} – {member.deathYear || 'not recorded'} • {member.occupation || 'Family Member'}
                 </div>
                 <p className="profile-bio-quote">"{member.bio}"</p>
               </div>

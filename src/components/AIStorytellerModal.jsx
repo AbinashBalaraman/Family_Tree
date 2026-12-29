@@ -1,47 +1,29 @@
 import React, { useState } from 'react';
 import { useFamily } from '../context/FamilyContext';
-import { X, Sparkles, Wand2, Compass, Award, CheckCircle2 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { X, Sparkles, Wand2, Compass, CheckCircle2 } from 'lucide-react';
+import { summarizeMember } from '../utils/atlasNarrative';
 
 export default function AIStorytellerModal() {
-  const { activeModal, setActiveModal, selectedMember, members, relationships } = useFamily();
-  const [generating, setGenerating] = useState(false);
-  const [story, setStory] = useState(null);
+  const { activeModal, setActiveModal, selectedMember, relationships } = useFamily();
+  if (activeModal !== 'ai' || !selectedMember) return null;
+  return <Biography key={selectedMember.id} member={selectedMember} relationships={relationships} close={() => setActiveModal(null)} />;
+}
 
-  if (activeModal !== 'ai') return null;
-
-  const handleGenerateStory = () => {
-    setGenerating(true);
-    setTimeout(() => {
-      setGenerating(false);
-      setStory({
-        title: `The Odyssey of ${selectedMember.firstName} ${selectedMember.lastName}`,
-        narrative: `Born in ${selectedMember.birthYear || 'the late 19th century'} in ${selectedMember.birthPlace || 'Boston, Massachusetts'}, ${selectedMember.firstName} grew up amidst an era of monumental architectural expansion and generational transition. As a key figure in Generation ${selectedMember.generation || 'IV'}, their contributions bridged classical botanical engineering with modern civic preservation. Their legacy continues to ripple through ${members.length} documented family descendants and kin across seven vibrant generational circles.`,
-        insights: [
-          `Key Lineage Node connecting ${relationships.filter(r => r.from === selectedMember.id || r.to === selectedMember.id).length} direct family relationships.`,
-          `Generational Span: Influenced kin across 3 centuries of lineage evolution.`,
-          `Heritage Preservation Score: 98% complete vital statistics & biographical documentation.`
-        ]
-      });
-      confetti({
-        particleCount: 70,
-        spread: 60,
-        origin: { y: 0.6 }
-      });
-    }, 900);
-  };
+function Biography({member: selectedMember, relationships, close}) {
+  const [generated, setGenerated] = useState(false);
+  const story = generated ? summarizeMember(selectedMember, relationships) : null;
 
   return (
-    <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
+    <div className="modal-backdrop" onClick={close}>
       <div className="modal-card" onClick={e => e.stopPropagation()}>
         <div className="modal-header ai-header">
           <div className="modal-title-wrapper">
             <div className="ai-title-badge">
-              <Sparkles size={16} /> AI Atlas Storyteller
+              <Sparkles size={16} /> Atlas Storyteller
             </div>
-            <h2>Dynasty Narrative Intelligence</h2>
+            <h2>Record biography</h2>
           </div>
-          <button className="modal-close-btn" onClick={() => setActiveModal(null)}>
+          <button className="modal-close-btn" onClick={close}>
             <X size={20} />
           </button>
         </div>
@@ -51,15 +33,14 @@ export default function AIStorytellerModal() {
             <img src={selectedMember.avatar} alt={selectedMember.firstName} className="ai-focus-img" />
             <div className="ai-focus-details">
               <h4>{selectedMember.firstName} {selectedMember.lastName}</h4>
-              <p>Generation {selectedMember.generation || 'IV'} • {selectedMember.birthYear}–{selectedMember.deathYear || 'Present'}</p>
+              <p>Generation {selectedMember.generation ?? 'not recorded'}</p>
             </div>
             <button 
               className="btn btn-primary glow-btn"
-              onClick={handleGenerateStory}
-              disabled={generating}
+              onClick={() => setGenerated(true)}
             >
               <Wand2 size={16} />
-              {generating ? 'Synthesizing Heritage...' : 'Generate Biography'}
+              Generate Biography
             </button>
           </div>
 
@@ -69,11 +50,12 @@ export default function AIStorytellerModal() {
               <p className="story-output-text">{story.narrative}</p>
 
               <div className="story-insights-box">
-                <h5>Heritage Insights</h5>
-                {story.insights.map((ins, i) => (
+                <h5>Recorded evidence</h5>
+                <p>{story.directLinks} direct relationship {story.directLinks === 1 ? 'record' : 'records'} · {story.milestones.length} recorded {story.milestones.length === 1 ? 'milestone' : 'milestones'}</p>
+                {story.milestones.map((event, i) => (
                   <div key={i} className="insight-row">
                     <CheckCircle2 size={15} className="insight-icon" />
-                    <span>{ins}</span>
+                    <span>{[event.year, event.title, event.description].filter(Boolean).join(' · ') || 'Undated event'}</span>
                   </div>
                 ))}
               </div>
@@ -81,13 +63,13 @@ export default function AIStorytellerModal() {
           ) : (
             <div className="ai-placeholder-box">
               <Compass size={32} className="ai-placeholder-icon" />
-              <p>Click "Generate Biography" to create an AI-synthesized narrative chronicling {selectedMember.firstName}'s historical context, milestones, and generational impact.</p>
+              <p>Click "Generate Biography" to assemble a local summary of this person’s recorded facts. No data is sent to an AI service.</p>
             </div>
           )}
         </div>
 
         <div className="modal-footer">
-          <button className="btn btn-secondary" onClick={() => setActiveModal(null)}>
+          <button className="btn btn-secondary" onClick={close}>
             Close
           </button>
         </div>

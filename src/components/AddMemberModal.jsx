@@ -17,11 +17,11 @@ export default function AddMemberModal() {
 
   const [formData, setFormData] = useState({
     firstName: '',
-    lastName: targetMember?.lastName || 'JOHNSON',
+    lastName: targetMember?.lastName || '',
     gender: 'female',
-    birthYear: '1990',
+    birthYear: '',
     deathYear: '',
-    birthPlace: targetMember?.birthPlace || 'Boston, MA',
+    birthPlace: '',
     occupation: '',
     avatar: AVATAR_PRESETS.youngWoman,
     bio: '',

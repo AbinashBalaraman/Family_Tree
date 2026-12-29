@@ -19,23 +19,23 @@ export default function LegendPanel() {
           <div className="legend-items-list">
             <div className="legend-row">
               <span className="color-swatch root" />
-              <span>Center Focus Node (Sarah Johnson)</span>
+              <span>Current focus person</span>
             </div>
             <div className="legend-row">
               <span className="color-swatch paternal" />
-              <span>Paternal Ancestry (James Johnson Branch)</span>
+              <span>Paternal ancestry</span>
             </div>
             <div className="legend-row">
               <span className="color-swatch maternal" />
-              <span>Maternal Ancestry (Elizabeth Harper Branch)</span>
+              <span>Maternal ancestry</span>
             </div>
             <div className="legend-row">
               <span className="color-swatch spouse" />
-              <span>Spouses & Partners (David Vance Lineage)</span>
+              <span>Spouses & partners</span>
             </div>
             <div className="legend-row">
               <span className="color-swatch descendant" />
-              <span>Descendants (Gen V, VI, VII Children)</span>
+              <span>Descendants</span>
             </div>
           </div>
         </div>
@@ -45,7 +45,7 @@ export default function LegendPanel() {
         <button 
           className="float-tool-btn glow" 
           onClick={() => setActiveModal('ai')}
-          title="Dynasty AI Assistant"
+          title="Local record biographer"
         >
           <Sparkles size={16} />
         </button>

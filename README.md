@@ -11,7 +11,7 @@
 [![Netlify](https://img.shields.io/badge/Deployed-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://family-atlas.netlify.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
 
-An institutional-grade, multi-generational genealogical web application featuring a **concentric radial sunburst pedigree canvas**, interactive generational coordinates (Gen I to Gen VII), bezier lineage flows, vital statistics panels, dynamic family chronicles, and AI-assisted dynasty narrative intelligence.
+An institutional-grade, multi-generational genealogical web application featuring a **concentric radial sunburst pedigree canvas**, interactive generational coordinates (Gen I to Gen VII), bezier lineage flows, vital statistics panels, dynamic family chronicles, and locally generated record biographies.
 
 ---
 
@@ -38,14 +38,14 @@ An institutional-grade, multi-generational genealogical web application featurin
 * **Lineage Branch Filter**: Isolate specific ancestry lines (Paternal, Maternal, Spouses, Descendants) in real time.
 * **Root Re-Centering**: Dynamically re-orient the entire radial atlas around any selected family member with a single click.
 
-### 4. 📖 Family Chronicles & AI Dynasty Storyteller
-* **Dynasty Chronicles View**: Interactive historical storybook cataloging generation-by-generation heritage narratives.
-* **AI Narrative Biographer**: Synthesizes custom life stories, milestone highlights, and lineage impact metrics with celebratory confetti.
+### 4. 📖 Family Chronicles & Record Biographer
+* **Dynasty Chronicles View**: Browse the current tree by recorded generation, including members whose generation is unknown.
+* **Record Biographer**: Assemble a biography from the selected person’s stored details, milestones and direct relationship count. It runs locally without an AI provider and does not infer missing events.
 
 ### 5. 💾 Data Management & Persistence
 * **LocalStorage Sync**: Automatically preserves all customizations and family additions.
-* **JSON Import / Export**: Backup or transfer complete multi-generational family trees in structured JSON format.
-* **One-Click Factory Reset**: Instantly restore the rich 60+ member sample dynasty.
+* **JSON Import / Export**: Export and restore a complete Atlas v2 JSON backup. Imports are validated before replacement, including duplicate IDs and missing relationship targets. The selected root survives reload. If storage fails, export before closing. Imports replace the current tree only after confirmation; they are not merges or GEDCOM imports.
+* **One-Click Factory Reset**: Instantly restore the bundled sample tree.
 
 ---
 
@@ -64,11 +64,16 @@ An institutional-grade, multi-generational genealogical web application featurin
 git clone https://github.com/AbinashBalaraman/Family_Tree.git
 
 # Install dependencies
-npm install
+npm ci
 
 # Run local development server
 npm run dev
 
+# Test synthetic backup, layout and record-integrity fixtures
+npm test
+
 # Build for production
 npm run build
 ```
+
+For an optional browser smoke test, build first and run `node tests/atlasBrowser.cjs` in a development environment with Playwright and its Chromium installed. Alternatively set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to an existing Chromium binary. The check uses loopback, a disposable profile, two viewport sizes and synthetic records; it blocks external requests.

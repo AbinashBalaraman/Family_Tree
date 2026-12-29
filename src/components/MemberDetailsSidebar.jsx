@@ -56,7 +56,7 @@ export default function MemberDetailsSidebar() {
     <aside className="member-details-sidebar" aria-label="Member Information Panel">
       {/* ─── Header & Close Button ─── */}
       <div className="sidebar-top-bar">
-        <span className="sidebar-badge">Gen {selectedMember.generation || 'IV'} Atlas Record</span>
+        <span className="sidebar-badge">Gen {selectedMember.generation ?? 'not recorded'} Atlas Record</span>
         <button 
           className="sidebar-close-btn" 
           onClick={() => selectMember(null)}
@@ -92,7 +92,7 @@ export default function MemberDetailsSidebar() {
           </div>
 
           <p className="sidebar-bio-text">
-            {selectedMember.bio || `${selectedMember.firstName} is an esteemed member of the lineage, contributing to generational traditions and heritage.`}
+            {selectedMember.bio || `No biography recorded.`}
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export default function MemberDetailsSidebar() {
             <div className="vital-stat-item">
               <span className="stat-label">Birth-Death Years</span>
               <span className="stat-value">
-                {selectedMember.birthYear} – {selectedMember.deathYear || 'Present'}
+                {selectedMember.birthYear} – {selectedMember.deathYear || 'not recorded'}
               </span>
             </div>
 
@@ -135,7 +135,7 @@ export default function MemberDetailsSidebar() {
           <div className="section-header-flex">
             <h3 className="sidebar-section-title">TIMELINE</h3>
           </div>
-          <div className="sidebar-section-subtitle-num">20 generation, 540 family</div>
+          <div className="sidebar-section-subtitle-num">{(selectedMember.timeline || []).length} recorded milestones</div>
 
           {/* View Full Profile Blue Button matching screenshot */}
           <button 
@@ -146,37 +146,16 @@ export default function MemberDetailsSidebar() {
           </button>
 
           <div className="sidebar-timeline-list" style={{ marginTop: '12px' }}>
-            <div className="timeline-category-entry">
-              <span className="timeline-dot parent" />
-              <div className="timeline-cat-text">
-                <span className="timeline-cat-name">Parent-Child</span>
-                <span className="timeline-cat-dates">1982 – 2024</span>
+            {(selectedMember.timeline || []).map((event, i) => (
+              <div key={i} className="timeline-category-entry">
+                <span className="timeline-dot other" />
+                <div className="timeline-cat-text">
+                  <span className="timeline-cat-name">{event.title || 'Milestone'}</span>
+                  <span className="timeline-cat-dates">{event.year ?? 'Date not recorded'}</span>
+                  {event.description && <span className="timeline-cat-detail">{event.description}</span>}
+                </div>
               </div>
-            </div>
-
-            <div className="timeline-category-entry">
-              <span className="timeline-dot marriage" />
-              <div className="timeline-cat-text">
-                <span className="timeline-cat-name">Marriage/Partner</span>
-                <span className="timeline-cat-dates">1962 – 2023</span>
-              </div>
-            </div>
-
-            <div className="timeline-category-entry">
-              <span className="timeline-dot timeline-type" />
-              <div className="timeline-cat-text">
-                <span className="timeline-cat-name">Timeline</span>
-                <span className="timeline-cat-detail">Marriage | Partner</span>
-                <span className="timeline-cat-detail">Marriage / Partner - In 2022</span>
-              </div>
-            </div>
-
-            <div className="timeline-category-entry">
-              <span className="timeline-dot other" />
-              <div className="timeline-cat-text">
-                <span className="timeline-cat-name">Other</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

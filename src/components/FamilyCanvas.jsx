@@ -298,28 +298,6 @@ export default function FamilyCanvas() {
                     preserveAspectRatio="xMidYMid slice"
                   />
 
-                  {/* Role or Kinship Tag (e.g., AUNTS, UNCLE) */}
-                  {node.member.branch === 'paternal' && node.member.firstName.includes('AUNTS') && (
-                    <text
-                      x="0"
-                      y={-avatarRadius - 6}
-                      className="node-kinship-tag"
-                      textAnchor="middle"
-                    >
-                      AUNTS
-                    </text>
-                  )}
-                  {node.member.firstName.includes('UNCLE') && (
-                    <text
-                      x="0"
-                      y={-avatarRadius - 6}
-                      className="node-kinship-tag"
-                      textAnchor="middle"
-                    >
-                      UNCLE
-                    </text>
-                  )}
-
                   {/* Member Name Label Underneath (Uppercase like reference) */}
                   <text
                     x="0"
@@ -327,7 +305,7 @@ export default function FamilyCanvas() {
                     className={`node-name-label ${isFocusRoot ? 'root-name' : ''} ${isSelected ? 'selected-name' : ''}`}
                     textAnchor="middle"
                   >
-                    {node.member.firstName}
+                    {node.member.firstName || node.member.lastName}
                   </text>
 
                   {/* Member Birth Year Label */}

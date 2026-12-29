@@ -1,22 +1,14 @@
 import React from 'react';
+import { groupGenerations } from '../utils/atlasNarrative';
 import { useFamily } from '../context/FamilyContext';
-import { X, BookOpen, Clock, Award, Users } from 'lucide-react';
+import { X, BookOpen } from 'lucide-react';
 
 export default function ChroniclesModal() {
   const { activeModal, setActiveModal, members } = useFamily();
 
   if (activeModal !== 'chronicles') return null;
 
-  // Group members by generation
-  const generations = [
-    { gen: 1, name: 'Gen I — Ancestral Foundations & Patriarchs', desc: 'The earliest documented forebears establishing the family lineage in the mid-19th century.' },
-    { gen: 2, name: 'Gen II — Maritime & Industrial Expansion', desc: 'Pioneers of Atlantic merchant trading and industrial civic engineering.' },
-    { gen: 3, name: 'Gen III — Scholars, Jurists & Botanists', desc: 'Academics, legal magistrates, and civic leaders expanding the family heritage.' },
-    { gen: 4, name: 'Gen IV — Architectural & Cultural Golden Age', desc: 'Matriarch Sarah Johnson and contemporaries pioneering architectural landmarks and academic chairs.' },
-    { gen: 5, name: 'Gen V — The New Century Innovators', desc: 'Naval architects, botanical educators, and modern researchers.' },
-    { gen: 6, name: 'Gen VI — Contemporary Generation', desc: 'Active contributors in civic arts, sciences, and global enterprise.' },
-    { gen: 7, name: 'Gen VII — Next Century Descendants', desc: 'The burgeoning youth carrying forward the Johnson heritage.' }
-  ];
+  const generations = groupGenerations(members);
 
   return (
     <div className="modal-backdrop" onClick={() => setActiveModal(null)}>
@@ -35,24 +27,19 @@ export default function ChroniclesModal() {
           <div className="chronicles-intro-banner">
             <BookOpen size={24} className="banner-icon" />
             <div>
-              <h3>The Johnson-Harper-Vance Dynasty</h3>
-              <p>An archival record spanning seven generations across three centuries, detailing matrimonial alliances, architectural achievements, and heritage preservation.</p>
+              <h3>Your family chronicles</h3>
+              <p>Members are grouped by the generation recorded in this tree. Missing generations are listed separately.</p>
             </div>
           </div>
 
           <div className="generational-chronicle-list">
-            {generations.map(g => {
-              const genMembers = members.filter(m => m.generation === g.gen);
-              if (genMembers.length === 0) return null;
-
+            {generations.map(([generation, genMembers]) => {
               return (
-                <div key={g.gen} className="dynasty-generation-block">
+                <div key={generation ?? 'unknown'} className="dynasty-generation-block">
                   <div className="dynasty-gen-header">
-                    <span className="gen-pill-tag">Gen {g.gen}</span>
-                    <h4>{g.name}</h4>
+                    <h4>{generation == null ? 'Generation not recorded' : `Generation ${generation}`}</h4>
+                    <span className="gen-pill-tag">{genMembers.length} {genMembers.length === 1 ? 'member' : 'members'}</span>
                   </div>
-                  <p className="dynasty-gen-desc">{g.desc}</p>
-
                   <div className="dynasty-members-grid">
                     {genMembers.map(m => (
                       <div key={m.id} className="dynasty-member-tile">
